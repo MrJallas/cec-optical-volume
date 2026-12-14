@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="416" viewBox="0 0 1200 416" role="img" aria-labelledby="title desc">
+  <title id="title">TCL 65C6K and Sony STR-KM7000 — optical audio and HDMI-CEC control</title>
+  <desc id="desc">Audio travels from the TV's OPTICAL OUT to the receiver's TV OPTICAL IN. A separate HDMI cable between HDMI IN on the TV and HDMI OUT on the receiver carries CEC commands and status in both directions. ARC is not required.</desc>
+  <defs>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#101d2c"/>
+      <stop offset="1" stop-color="#0b1320"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#285d71"/>
+      <stop offset=".54" stop-color="#173b58"/>
+      <stop offset="1" stop-color="#10203c"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#405367"/>
+      <stop offset=".48" stop-color="#273646"/>
+      <stop offset="1" stop-color="#172230"/>
+    </linearGradient>
+    <linearGradient id="knob" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#8e9eab"/>
+      <stop offset=".48" stop-color="#3d4c60"/>
+      <stop offset=".51" stop-color="#344358"/>
+      <stop offset="1" stop-color="#172334"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#8bbad4" opacity=".12"/>
+    </pattern>
+    <clipPath id="screen"><rect x="43" y="104" width="294" height="166" rx="2"/></clipPath>
+  </defs>
+  <rect width="1200" height="416" rx="22" fill="url(#back)"/>
+  <rect width="1200" height="416" rx="22" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <!-- One optical audio path and one bidirectional control path. -->
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M342 133H856" fill="none" stroke="#193e43" stroke-width="16"/>
+      <path d="M342 133H856" fill="none" stroke="#5de3ce" stroke-width="5"/>
+      <path d="M816 118L840 133 816 148Z" fill="#5de3ce"/>
+      <path d="M342 260H856" fill="none" stroke="#443628" stroke-width="16"/>
+      <path d="M342 260H856" fill="none" stroke="#ffbd67" stroke-width="5"/>
+      <path d="M384 245L360 260 384 275ZM816 245L840 260 816 275Z" fill="#ffbd67"/>
+    </g>
+    <g fill="#74f1d9">
+      <text x="600" y="92" font-size="33" font-weight="700">TOSLINK · Audio</text>
+      <g font-weight="600" font-size="25">
+        <text x="364" y="177" text-anchor="start">OPTICAL OUT</text>
+        <text x="836" y="177" text-anchor="end">TV OPTICAL IN</text>
+      </g>
+    </g>
+    <g fill="#ffc780">
+      <g font-weight="600" font-size="25">
+        <text x="364" y="232" text-anchor="start">HDMI IN</text>
+        <text x="836" y="232" text-anchor="end">HDMI OUT</text>
+      </g>
+      <text x="600" y="316" font-size="33" font-weight="700">HDMI-CEC · Control</text>
+      <text x="600" y="355" fill="#d0dfed" font-size="24">No ARC required</text>
+    </g>
+    <!-- TV and remote -->
+    <g>
+      <ellipse cx="188" cy="306" rx="157" ry="7" fill="#070c14" opacity=".7"/>
+      <path d="M79 276L53 303H66L94 276ZM300 276L326 303H313L285 276Z" fill="url(#metal)" stroke="#728298" stroke-width="2"/>
+      <rect x="35" y="96" width="310" height="184" rx="7" fill="#070d16" stroke="#7c91aa" stroke-width="2.5"/>
+      <g clip-path="url(#screen)">
+        <rect x="43" y="104" width="294" height="166" fill="url(#glass)"/>
+        <circle cx="260" cy="204" r="104" fill="none" stroke="#2d7382" stroke-width="36" opacity=".34"/>
+        <circle cx="260" cy="204" r="69" fill="none" stroke="#468d9a" stroke-width="17" opacity=".24"/>
+        <path d="M43 244Q171 243 217 162T343 78V104H43Z" fill="#7fb6c2" opacity=".09"/>
+        <rect x="128" y="150" width="162" height="82" rx="16" fill="#0a1728" stroke="#50778c" stroke-width="1.5"/>
+        <path d="M147 181H155L169 170V198L155 187H147Z" fill="#f4fcff"/>
+        <path d="M176 177Q183 184 176 191M183 171Q196 184 183 197" stroke="#f4fcff" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <text x="243" y="200" font-size="47" font-weight="700" fill="#f4fcff">18</text>
+        <rect x="147" y="213" width="122" height="5" rx="2.5" fill="#3a5266"/>
+        <rect x="147" y="213" width="30" height="5" rx="2.5" fill="#5de3ce"/>
+      </g>
+      <rect x="177" y="274" width="26" height="2" rx="1" fill="#94a8b9"/>
+      <g transform="translate(62 186) rotate(-13)">
+        <rect x="3" y="5" width="44" height="134" rx="14" fill="#070c14" opacity=".6"/>
+        <rect width="44" height="134" rx="14" fill="url(#metal)" stroke="#a6b5c6" stroke-width="2"/>
+        <circle cx="12" cy="14" r="4" fill="#ff987a"/>
+        <circle cx="22" cy="42" r="15" fill="#101b2a" stroke="#75889e" stroke-width="2"/>
+        <circle cx="22" cy="42" r="6.5" fill="#5c7086"/>
+        <rect x="9" y="67" width="12" height="40" rx="6" fill="#192538" stroke="#76e8d6" stroke-width="1.8"/>
+        <path d="M12 77H18M15 74V80M12 98H18" stroke="#e6fffa" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M30 72H33M30 84H33M30 96H33" stroke="#93a7bd" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- AV receiver -->
+    <g>
+      <ellipse cx="1010" cy="302" rx="157" ry="8" fill="#070c14" opacity=".7"/>
+      <path d="M877 284V300H920V284M1100 284V300H1143V284" fill="#0b1018" stroke="#4e6174" stroke-width="2"/>
+      <rect x="855" y="104" width="310" height="184" rx="7" fill="url(#metal)" stroke="#7c91aa" stroke-width="2.5"/>
+      <path d="M865 112H1155" stroke="#899caf" opacity=".6"/>
+      <rect x="868" y="124" width="284" height="68" rx="5" fill="#060f17" stroke="#576e80" stroke-width="1.5"/>
+      <g font-family="Menlo, Consolas, monospace" font-weight="700" fill="#98efd8">
+        <text x="916" y="171" font-size="36">TV</text>
+        <rect x="967" y="140" width="72" height="35" rx="4" fill="#113532" stroke="#86e6ce" stroke-width="2"/>
+        <text x="1003" y="166" font-size="25">OPT</text>
+        <text x="1101" y="173" font-size="43">18</text>
+      </g>
+      <path d="M857 204H1163" stroke="#0f1824" stroke-width="3"/>
+      <circle cx="891" cy="240" r="16" fill="#101a27" stroke="#72859c" stroke-width="2"/>
+      <path d="M891 231V240M885 235A8 8 0 1 0 897 235" fill="none" stroke="#84e8c7" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="929" y="226" width="120" height="6" rx="2" fill="#0c1622"/>
+      <path d="M933 250H949M964 250H980M995 250H1011M1026 250H1042" stroke="#748295" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="1111" cy="245" r="34" fill="#0a131e" stroke="#556478" stroke-width="2"/>
+      <circle cx="1111" cy="245" r="29" fill="url(#knob)" stroke="#8e9bae" stroke-width="1.8"/>
+      <path d="M1085 241L1093 242" stroke="#eeffff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path d="M345 122V144M855 122V144" stroke="#5de3ce" stroke-width="8" stroke-linecap="round"/>
+    <path d="M345 249V271M855 249V271" stroke="#ffbd67" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#eff6ff" font-size="30" font-weight="700">
+      <text x="190" y="369">TCL 65C6K</text>
+      <text x="1010" y="369">Sony STR-KM7000</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+name: Hardware report / Relato de equipamento
+description: Share observed behavior, including failures. Aceitamos português e inglês.
+title: "[Hardware] TV + receiver"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No raw logs, serial numbers, IP/MAC addresses, account or pairing details.
+        Não envie logs completos, seriais, IP, MAC, contas ou dados de pareamento.
+        You can report an untested setup. Não instale em equipamentos incompatíveis.
+  - type: input
+    id: tv
+    attributes:
+      label: TV model, OS and firmware / TV, sistema e firmware
+    validations:
+      required: true
+  - type: input
+    id: avr
+    attributes:
+      label: Receiver brand and model / Marca e modelo do receiver
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence / Evidência
+      options:
+        - Equipment only / Sem teste
+        - Simulation / Simulação
+        - Installed only / Apenas instalado
+        - Physical test / Teste físico
+    validations:
+      required: true
+  - type: textarea
+    id: topology
+    attributes:
+      label: Connections / Ligações
+      description: Optical, HDMI IN and OUT, CEC, ARC, console or PC, remote type.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Results / Resultados
+      description: Version, key pressed, receiver display, actual sound, input changes, standby and cold boot separately.
+    validations:
+      required: true
