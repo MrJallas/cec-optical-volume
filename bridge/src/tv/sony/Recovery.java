@@ -24,6 +24,20 @@ final class Recovery {
     }
     private long lastSuspend=-1, wake=-1, missing=-1, retryAt;
     private int attempts;
+    private String triedMute,readingMute;
+    private long readAgain;
+    // elapsedRealtime is measured from boot, including time spent asleep.
+    long sinceWake(long now){return wake<0?now:now-wake;}
+    boolean eligible(long now,Status s){
+        long age=sinceWake(now);
+        return age>=0 && age<90000 && s.mutedByTcl() && s.muteKey!=null && !s.muteKey.equals(triedMute);
+    }
+    void consumed(Status s){triedMute=s.muteKey;}
+    // TCL writes the diagnostic record asynchronously. Retry only the read.
+    void unconfirmed(long now,Status s){
+        if(s.muteKey.equals(readingMute))consumed(s);
+        else {readingMute=s.muteKey;readAgain=now+1150;}
+    }
 
     // Return true if an existing listener must be dropped, even if Android
     // suspended between two polls and re-used the same Bluetooth input number.
@@ -51,9 +65,9 @@ final class Recovery {
         if(missing<0)missing=now;
         // Give the TV's own discovery + mute handshake time to finish.
         if(now-missing<4200 || now<retryAt || (wake>=0 && now-wake<8000))return Action.WAIT;
-        boolean recentWake=wake>=0 && now-wake<90000;
         if(s.value<0 || (s.value&127)>100)return Action.WAIT;
-        if(s.muted() && !(recentWake && s.mutedByTcl()))return Action.MUTED;
+        if(s.muted() && !eligible(now,s))return Action.MUTED;
+        if(s.muted() && s.muteKey.equals(readingMute) && now<readAgain)return Action.WAIT;
         return Action.REQUEST;
     }
     void requested(long now) {

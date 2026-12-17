@@ -9,7 +9,7 @@ final class SatRoute {
     private boolean tv, ps5, consoleHere, ampHere, soundOn;
     private String sat, console, selection, announcement, request;
     private void clear(){sat=console=selection=null;}
-    private static long stamp(String event){
+    static long stamp(String event){
         if(event==null || event.length()<29 ||
                 (!event.startsWith("[R] time=") && !event.startsWith("[S] time=")))return -1;
         try{

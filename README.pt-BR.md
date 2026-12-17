@@ -18,8 +18,11 @@ Mantive a fibra para o som. Um segundo cabo, ligado à **saída HDMI do Sony** e
 | Calibração da barra | Os valores de 14 a 22 bateram com o visor do meu receiver. Os demais são estimativas. |
 | Sony mudou para SAT | Em dois testes, o comando de retorno trouxe o áudio de volta para TV e manteve a imagem do PS5. Esse comportamento depende das ligações HDMI. |
 | Saída do repouso | Vi o Sony voltar à entrada TV. Em uma ocasião, o Android permaneceu em mudo mesmo com o receiver sem mudo. Recuperei a saída óptica e ouvi o som nas caixas. |
+| Sony em mudo ao ligar a TV | A TCL mandou dois comandos de mudo enquanto retomava a conexão HDMI. Pedi uma vez para restabelecer a sessão de áudio e o som voltou no mesmo volume. |
 
-A correção da retomada na v9 passou em simulação. Ainda falta observá-la na próxima saída real do repouso e testar uma inicialização após queda de energia. Os relatos físicos são das versões de uso doméstico. A distribuição pública tem pasta de execução, identificador do app e instalador próprios. Compilei e testei essa edição sem conectá-la à TV.
+**O que mudou na v10.** Agora a ponte analisa cada negociação HDMI separadamente. Se o Sony estiver em mudo, ela procura o registro do comando automático da TCL e confere de novo o estado do áudio. Com a origem confirmada, pode pedir a reconexão uma vez por ocorrência. A ponte nunca aperta Mudo por conta própria. Na dúvida, preserva o mudo.
+
+Reproduzi a falha com os registros da TV e a v10 reconheceu os dois comandos. Ainda falta testar a próxima saída real do repouso e a partida após uma queda de energia. Os resultados nos aparelhos vêm da versão de uso doméstico. A edição pública tem pasta de execução, identificador do app e instalador próprios. Compilei e testei essa edição sem conectá-la à TV. [Como atualizar a v9](docs/instalacao.md#atualizar-da-v9).
 
 ## Antes de instalar
 
@@ -48,7 +51,7 @@ O comando compila a ponte e executa os testes locais, inclusive os do iniciador 
 | Toque curto em Mudo | Alterna o mudo uma vez. Segurar Mudo pode ativar o TalkBack da TCL. |
 | Segurar VOL− por cerca de dois segundos e soltar | Pede a entrada TV se o Sony estiver em SAT. Confira o visor do receiver. |
 
-Enquanto a ponte está ativa, ela pode pausar o ajuste de volume da própria TV. Ao voltar do repouso, dá à TCL até 12 segundos para restaurar a mídia. Nesse intervalo, o aviso da fibra pode aparecer por um instante. A espera não força a saída do mudo.
+Enquanto a ponte está ativa, ela pode pausar o ajuste de volume da própria TV. Ao voltar do repouso, dá à TCL até 12 segundos para restaurar a mídia. Nesse intervalo, o aviso da fibra pode aparecer por um instante. A ponte mantém o ajuste de mudo da mídia do Android.
 
 ## Outros modelos
 

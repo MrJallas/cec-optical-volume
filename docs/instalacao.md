@@ -8,6 +8,14 @@ Confira os dois modelos, o firmware e as ligações no README. A entrada TV do S
 
 A ponte usa o shell do Android, funções específicas da TCL e uma barra temporária na tela. Ela lê os eventos de duas interfaces do controle, filtra os botões de volume e mudo e não grava as teclas. Com a ponte ativa, o volume por voz ou celular pode se comportar de outro jeito. O iniciador opcional também usa ADB localmente. **A depuração dá acesso amplo à TV.** Use apenas no seu aparelho em uma rede confiável. Não exponha portas de depuração à internet. Confira a identificação de quem solicita acesso. Ao remover o programa, revogue autorizações desnecessárias e desative a depuração.
 
+Se houver indício de mudo automático no receiver ao sair do repouso, a ponte consulta o registro local do Android. O filtro busca o início de `TclMuteControlAction` no serviço do sistema (UID 1000, tag `TclHdmiDfx`). A ponte não salva nem transmite o registro. Se a origem ficar em dúvida, o mudo é mantido.
+
+## Atualizar da v9
+
+1. Guarde a pasta original da v9, inclusive `build/`. Se usa o iniciador, selecione **Desativar início** no Volume Sony.
+2. Na pasta da v9, rode `python3 cec_volume.py --serial "SEU_SERIAL" remove` com o identificador da TV **antes** de recompilar ou trocar os arquivos. O instalador verifica o hash do JAR. Confirme a remoção antes de continuar.
+3. Prepare a v10 em outra pasta e siga os passos abaixo. Se usa o iniciador, compile-o primeiro com a mesma pasta privada `SIGNING_DIR` da versão anterior. Inicie a ponte dessa compilação para liberar o início automático. Depois, [atualize e ative o iniciador](#iniciador-opcional).
+
 ## Instalar
 
 1. Extraia o ZIP da ponte em [Releases](https://github.com/MrJallas/cec-optical-volume/releases/latest) ou baixe o código e rode `bash build.sh`. Mantenha `cec_volume.py` junto à pasta `build`. O ZIP já inclui o JAR. Para compilar, usamos Bash, Python 3.9+, JDK 21, Android SDK plataforma 36 e build-tools 36.0.0. Aponte `JAVA_HOME` e `ANDROID_HOME` para as instalações locais. A compilação foi feita no macOS para Android API 34.
@@ -49,6 +57,7 @@ O Android precisa entregar o aviso de inicialização, permitir execução em se
 ## Se algo der errado
 
 - **SAT** — Segure VOL− por cerca de dois segundos e solte quando aparecer “Solte para voltar à TV”. Confira o visor e aguarde seis segundos antes de tentar de novo. O destino dos comandos HDMI nos menus do videogame pode mudar.
+- **“Mudo · toque em Mudo”** — Para ouvir o som, dê um toque curto em Mudo e aguarde. Segurar o botão pode ativar o TalkBack. Se a reconexão exceder o tempo de espera, confira `status` antes de repetir.
 - **Sem som** — Confira TV/OPT durante a reprodução, o mudo do receiver e `optical_muted` separadamente. O número do volume pode mudar no Sony mesmo com o áudio da TV em mudo.
 - **Firmware ou arquivo diferente** — Pare e use o pacote que fez a instalação para removê-la. Não ignore a identificação do equipamento.
 

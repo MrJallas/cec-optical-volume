@@ -18,8 +18,11 @@ The optical cable carries the audio. A separate HDMI connection carries volume c
 | Display calibration | The mapping matched levels 14 through 22 on my receiver. Other values are estimates. |
 | Sony switched to SAT | Two requests returned the receiver to TV with sound, while the PS5 picture stayed on screen. This depends on a very specific HDMI layout. |
 | Wake from standby | I saw TV on the Sony after wake. In a later failure, the TV’s media stream stayed muted even though the receiver was unmuted. I restored optical audio and confirmed sound at the speakers. |
+| Sony muted on wake | The TCL sent two mute commands while reconnecting over HDMI. Requesting the audio session once brought sound back at the same volume. |
 
-**What still needs testing.** The v9 wake fix passed simulations. The next real wake and a cold boot after power loss are unverified. The hardware observations above came from the home builds. The public edition has a separate runtime path, package ID and installer. It was compiled and tested offline and has not been installed on that TV.
+**What changed in v10.** The bridge checks each HDMI negotiation separately. If the Sony is muted, the bridge looks for a matching automatic mute from the TCL and checks the audio state again. It can then request the session once for that event. It never presses Mute automatically. If the cause is unclear, the receiver stays muted.
+
+I replayed the recorded failure against v10. The next live wake and a cold boot after power loss still need testing. The hardware results above come from the home builds. The public edition uses its own runtime path, package ID and installer. I built and tested it offline. [Upgrading from v9](docs/setup.md#upgrading-from-v9).
 
 ## Is your setup a match?
 
@@ -48,7 +51,7 @@ This builds the bridge and runs the offline tests, including the optional launch
 | Tap mute | Toggle once. Holding mute can trigger TalkBack on the TCL. |
 | Hold VOL− for about two seconds, then release | Request the TV audio input if the Sony has switched to SAT. Check the receiver’s display. |
 
-The bridge can suppress normal TV volume handling while active. The standby change waits for the TV to restore media audio, for up to 12 seconds. During that window the original optical warning can briefly return. It never forces an automatic unmute to clear that condition.
+The bridge can suppress normal TV volume handling while active. The standby change waits for the TV to restore media audio, for up to 12 seconds. During that window the original optical warning can briefly return. The bridge leaves the Android media mute setting alone.
 
 ## Contributing
 

@@ -107,6 +107,7 @@ public final class Bridge {
                 if(!s.canRequest()||!s.muted()||!open(end))return;
                 check=now()+2500;
                 if(k==Buttons.MUTE){request(end);return;}
+                if(recovery.eligible(now(),s))return; // A later negotiation completed while waiting.
                 if(k!=0)hud.show(-1,"Mudo · toque em Mudo");
             }
         }
@@ -116,6 +117,24 @@ public final class Bridge {
         recovery.requested(now());
         mark("Reconectando CEC");
         tv.reconnect(owns);
+    }
+    static boolean automaticRequest(Status before,long end)throws Exception{
+        if(before.muted()){
+            if(!recovery.eligible(now(),before) || !Boolean.FALSE.equals(tv.mediaMuted()))return false;
+            if(!WakeMute.confirmed(before,System.currentTimeMillis(),recovery.sinceWake(now())))return false;
+        }
+        // Check again after reading the firmware event. A live session,
+        // a different mute, a route change or a volume change cancels the request.
+        Status latest=Status.read();
+        if(!open(end)||transition()||!tv.optical()||tv.cec()||!latest.canRequest()||
+                before.value!=latest.value)return false;
+        if(before.muted()){
+            if(!recovery.eligible(now(),latest) || !WakeMute.unchanged(before,latest,tv.mediaMuted()))return false;
+            recovery.consumed(latest);
+            mark("Mudo automático da TCL confirmado");
+        }
+        request(end);
+        return true;
     }
     static long idle(String message,long delay)throws Exception{
         release();
@@ -164,7 +183,12 @@ public final class Bridge {
                 nextRead=0;
                 listen(endpoint,end);
                 return 80;
-            case REQUEST: request(end);return warm?120:850;
+            case REQUEST:
+                if(!automaticRequest(s,end) && s.muted()){
+                    recovery.unconfirmed(now(),s);
+                    mark("Origem do mudo não confirmada");
+                }
+                return warm?120:850;
             case MUTED: waitMuted(endpoint,end);return 200;
             default:
                 mark("Aguardando Sony e CEC");

@@ -17,7 +17,7 @@ trap 'rm -rf -- "$tmp"' EXIT
 mkdir -p "$tmp"/{classes,tests,app,dex,assets}
 javac --release 11 -g:none -encoding UTF-8 -cp "$platform" -d "$tmp/classes" bridge/src/tv/sony/*.java
 javac --release 11 -encoding UTF-8 -cp "$tmp/classes" -d "$tmp/tests" bridge/test/*.java
-for suite in Check GestoTeste; do
+for suite in Check GestoTeste WakeMuteTest; do
     java -ea -cp "$tmp/tests:$tmp/classes" "tv.sony.$suite"
 done
 jar --create --file "$tmp/classes.jar" -C "$tmp/classes" .

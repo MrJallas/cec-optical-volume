@@ -29,7 +29,7 @@ def run(expected, *, mode='stopped', file='good', boot='1', fw='V8-0016T01-LF1V0
         stub('app_process','''if [ "$3" = request-tv ]; then echo "requested" >>calls; echo "$MODE"; exit 0; fi
         [ "$3" = state ] || exit 3
         if [ "$MODE" = broken ]; then exit 1; fi
-        if [ "$MODE" = running ] || { [ -e start ] && [ "$MODE" != fails ]; }; then echo "v=9 awake=true running=true"; else echo "v=9 awake=true running=false"; fi''')
+        if [ "$MODE" = running ] || { [ -e start ] && [ "$MODE" != fails ]; }; then echo "v=10 awake=true running=true"; else echo "v=10 awake=true running=false"; fi''')
         stub('pm','echo "package:$PWD/base.apk"')
         stub('cmd','echo "system_audio_control = $PREF"')
         stub('nohup','echo start >>start')

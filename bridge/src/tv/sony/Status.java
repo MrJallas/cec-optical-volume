@@ -9,7 +9,25 @@ final class Status {
     String signature="";
     boolean sony=false, active=false;
     private boolean enabled, audioEnabled, volumeEnabled, feature, sessionOff, tvOn;
-    private boolean standby, offAtWake, pendingMute, tclMute;
+    // Each OFF starts a new negotiation, including after a transient ON.
+    // Never use a volume sample from a previous negotiation as the baseline.
+    private boolean off, pendingMute, tclMute;
+    String muteKey;
+    private String modeOff,query,clean,firstMuted;
+    private int baseline=-1;
+    private void resetMute(boolean disconnected){
+        off=disconnected;
+        baseline=-1;
+        modeOff=query=clean=firstMuted=muteKey=null;
+        pendingMute=tclMute=false;
+    }
+    boolean handshake(){
+        if(!mutedByTcl())return false;
+        long start=SatRoute.stamp(modeOff), ask=SatRoute.stamp(query);
+        long sample=SatRoute.stamp(clean),key=SatRoute.stamp(muteKey),reply=SatRoute.stamp(firstMuted);
+        return start>=0 && ask>=start && sample>=ask && sample-ask<=2000 &&
+               key>=sample && key-sample<=1000 && key-start<=6000 && reply>=key && reply-key<=2000;
+    }
     static Status read() throws Exception {
         Process p=new ProcessBuilder("/system/bin/dumpsys","-t","2","hdmi_control").start();
         try(BufferedReader r=new BufferedReader(new InputStreamReader(p.getInputStream()))){
@@ -31,23 +49,39 @@ final class Status {
         if(line.contains("mSystemAudioControlFeatureEnabled: true"))feature=true;
         // This firmware can mute the amp itself during its wake handshake.
         if(line.contains("[S]") && line.contains("message=<Standby> 0F:36")){
-            standby=true;
-            offAtWake=pendingMute=tclMute=false;
+            resetMute(false);
             signature="";value=-1;
         }
-        if(standby && line.contains("[R]") && line.contains("message=<Set System Audio Mode> 5F:72:00"))offAtWake=true;
-        if(line.contains("[R]") && line.contains("message=<Set System Audio Mode> 5F:72:01")){
-            standby=offAtWake=pendingMute=tclMute=false;
+        if(line.contains("[R]") && line.contains("message=<Set System Audio Mode> 5F:72:00")){
+            resetMute(true);
+            modeOff=line.trim();
+        }
+        if(line.contains("[R]") && (line.contains("message=<Set System Audio Mode> 5F:72:01") ||
+                line.contains("message=<Set System Audio Mode> 50:72:01"))){
+            resetMute(false);
+        }
+        if(off && !pendingMute && !tclMute && line.contains("[S]") &&
+                line.contains("message=<Give Audio Status> 05:71 (ACK)")){
+            query=line.trim();
+            baseline=-1;
         }
         if(line.contains("[S]") && line.contains("message=<User Control Pressed> 05:44")){
-            pendingMute=offAtWake && value>=0 && value<=100 && line.contains("Keycode type = Volume mute> (ACK)");
+            pendingMute=off && baseline>=0 && baseline<=100 &&
+                    line.trim().endsWith("<Keycode type = Volume mute> (ACK)");
+            muteKey=pendingMute?line.trim():null;
+            baseline=-1;
             tclMute=false;
         }
         if(!line.contains("Report Audio Status"))return;
         Matcher m=REPORT.matcher(line);
         if(m.find()){
             int next=Integer.parseInt(m.group(2),16);
-            if(next!=value)tclMute=pendingMute && next==(value|128);
+            if(next!=value){
+                tclMute=pendingMute && next==(value|128);
+                firstMuted=tclMute?line.trim():null;
+            }
+            if(off && next<=100)clean=line.trim();
+            baseline=next;
             pendingMute=false;
             signature=m.group(0);value=next;
         }

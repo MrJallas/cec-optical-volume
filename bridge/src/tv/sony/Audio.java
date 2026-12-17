@@ -70,7 +70,7 @@ public final class Audio {
     boolean blocked() throws Exception {return (Boolean)tcl.getMethod("isVolumeAdjustmentDisabled").invoke(manager);}
     void block(boolean dis) throws Exception {tcl.getMethod("setVolumeAdjustmentDisabled",boolean.class).invoke(manager,dis);}
     int focus() throws Exception {return (Integer)tcl.getMethod("getVolumeFocusDevice").invoke(manager);}
-    String state() throws Exception {return "v=9 awake="+awake()+" route="+route()+" focus="+focus()+" cec="+cec()+" blocked="+blocked()+" mediaMuted="+mediaMuted();}
+    String state() throws Exception {return "v=10 awake="+awake()+" route="+route()+" focus="+focus()+" cec="+cec()+" blocked="+blocked()+" mediaMuted="+mediaMuted();}
     void key(int code,boolean down) throws Exception {
         if(code!=24 && code!=25 && code!=164)throw new IllegalArgumentException();
         hdmi.getMethod("sendVolumeKeyEvent",int.class,int.class,boolean.class).invoke(service,0,code,down);

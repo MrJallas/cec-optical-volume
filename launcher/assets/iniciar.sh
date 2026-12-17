@@ -22,8 +22,8 @@ valid "$jar" || finish FILE
 state() { CLASSPATH="$jar" app_process /system/bin tv.sony.Bridge state 2>/dev/null; }
 info=$(state) || finish WAIT
 case "$info" in
-  *"v=9 "*"running=true"*) finish ALREADY ;;
-  *"v=9 "*"running=false"*) ;;
+  *"v=10 "*"running=true"*) finish ALREADY ;;
+  *"v=10 "*"running=false"*) ;;
   *) finish WAIT ;;
 esac
 case "$(cmd hdmi_control cec_setting get system_audio_control 2>/dev/null)" in
@@ -34,4 +34,4 @@ esac
 [ -e "$base.stop" ] && finish STOP
 nohup setsid /system/bin/sh -c 'export CLASSPATH=/data/local/tmp/cec-optical-volume.jar; app_process /system/bin tv.sony.Bridge start; app_process /system/bin tv.sony.Bridge recover' </dev/null >/dev/null 2>&1 &
 sleep 2
-case "$(state)" in *"v=9 "*"running=true"*) finish STARTED ;; *) finish WAIT ;; esac
+case "$(state)" in *"v=10 "*"running=true"*) finish STARTED ;; *) finish WAIT ;; esac
